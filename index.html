@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-default">
+  <main class="container">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">⛅</span>
+        <h1>Live Weather</h1>
+      </div>
+      <div class="controls">
+        <button id="unitToggle" class="btn-ghost" title="Toggle Celsius / Fahrenheit">°C</button>
+        <button id="geoBtn" class="btn-ghost" title="Use my current location">📍 My Location</button>
+      </div>
+    </header>
+
+    <form id="searchForm" class="search-bar" autocomplete="off">
+      <input
+        id="cityInput"
+        type="text"
+        placeholder="Search any city (e.g., Chennai, London, Tokyo)..."
+        aria-label="City name"
+        required
+      />
+      <button type="submit" class="btn-primary">Search</button>
+    </form>
+
+    <div id="recentSearches" class="recent-chips"></div>
+
+    <div id="statusMsg" class="status hidden" role="alert"></div>
+
+    <section id="weatherCard" class="card current-weather hidden" aria-live="polite">
+      <div class="current-top">
+        <div>
+          <h2 id="locationName">—</h2>
+          <p id="locationMeta" class="muted">—</p>
+        </div>
+        <div id="weatherEmoji" class="hero-emoji" aria-hidden="true">☀️</div>
+      </div>
+
+      <div class="temp-row">
+        <span id="temperature" class="hero-temp">--°</span>
+        <div class="temp-desc">
+          <p id="conditionText" class="condition">—</p>
+          <p id="feelsLike" class="muted">Feels like —</p>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric">
+          <span class="metric-label">Humidity</span>
+          <strong id="humidity">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Wind</span>
+          <strong id="wind">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Pressure</span>
+          <strong id="pressure">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">UV Index</span>
+          <strong id="uvIndex">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="forecastSection" class="forecast-section hidden">
+      <h3>5-Day Forecast</h3>
+      <div id="forecastGrid" class="forecast-grid"></div>
+    </section>
+
+    <footer class="footer">
+      Powered by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> (no API key required)
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
